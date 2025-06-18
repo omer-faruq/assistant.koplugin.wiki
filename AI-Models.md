@@ -8,8 +8,7 @@ Reasoning models are **NOT recommended** at all. The reasoning process takes add
 
 Most AI platforms offer various models with distinct, and their names often indicate optimization for response speed: `-flash`, `-fast`, `-mini`, and so on. 
 
-Choose one of the rapid model, mostly they are the most cost-efficient, the free access is enough for personal reading usage.
-
+Select one of the rapid models, as they are typically the most cost-efficient. Even free access is sufficient for personal reading purposes.
 The following table listed common platform and the recommanded model.
 
 | Platform                                                                      | Recommended Model                                                                         | Cost                | Free to Use | Notes                                                                                                       |
