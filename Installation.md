@@ -1,6 +1,6 @@
 ### Script Installation:
 
-1. Download the [Install script](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/9ccb048879a80df3337b86ab6fdfeddecfa1f67e/assi.sh) and save as `assi` (without extension, shorter name easier to type).
+1. Download the [Install script](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/8f02c98bf5bffe5deff85863bd6a76ccb648fbc4/assi.sh) and save as `assi` (without extension, shorter name easier to type).
 2. Put `assi` to the koreader installation directory.
 3. Put your modified `configuration.lua` there too (skip if installed before).
 3. Open KOReader, `Main Menu` -> Tools -> `More Tools` -> `Terminal emulator` -> `Open terminal session`
