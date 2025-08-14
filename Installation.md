@@ -1,4 +1,4 @@
-### Script Installation:
+### Script Installation
 
 1. Download the [Install script](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/8f02c98bf5bffe5deff85863bd6a76ccb648fbc4/assi.sh) and save as `assi` (without extension, shorter name easier to type).
 2. Put `assi` to the koreader installation directory.
@@ -14,7 +14,7 @@ If you want to install a stable release, type:
 sh assi v1.07
 ```
 
-### Manual Installation:
+### Manual Installation
 
 1. Download a [stable release](https://www.github.com/omer-faruq/assistant.koplugin/releases) from GitHub.
 Or the latest development version by click `Code`->`Download ZIP` (or clone the repo if you know what that means.)
