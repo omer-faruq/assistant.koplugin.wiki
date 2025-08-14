@@ -4,13 +4,12 @@
 2. Put `assi` to the koreader installation directory.
 3. Put your modified `configuration.lua` there too (skip if installed before).
 3. Open KOReader, `Main Menu` -> Tools -> `More Tools` -> `Terminal emulator` -> `Open terminal session`
-4. Type in the screen keyboard: ```sh
-sh assi
-```
+4. Type in the screen keyboard: `sh assi` , press enter.
 5. Exit and restart KOReader: X -> `Quit` -> TopLeft Button -> Exit -> `Restart KOReader`
 
 In **step 4**, `sh assi` pulls the latest code from github main branch.
 If you want to install a stable release, type:
+
 ```sh
 sh assi v1.07
 ```
