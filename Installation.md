@@ -7,6 +7,9 @@
 4. Type in the screen keyboard: `sh assi`
 5. Exit and restart KOReader: X -> `Quit` -> TopLeft Button -> Exit -> `Restart KOReader`
 
+In `step 4`, `sh assi` pull the latest code from the main branch in github.
+If you want to install a stable release, type `sh assi v1.07`
+
 ### Manual Installation:
 
 1. Download a [stable release](https://www.github.com/omer-faruq/assistant.koplugin/releases) from GitHub.
