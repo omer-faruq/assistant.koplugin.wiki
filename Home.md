@@ -2,6 +2,6 @@ Welcome to the assistant.koplugin wiki!
 
 * [Installation](Installation)
 * [Configuration](configuration)
-  - [Get an AI KEY](AI-Keys)
-  - [Full Markdown Support](Full-Markdown-Support)
+  - [Obtaining API Keys](Obtaining-API-Keys)
   - [Choose AI Models](AI-Models)
+  - [Full Markdown Support(optional)](Full-Markdown-Support)
