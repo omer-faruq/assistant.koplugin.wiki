@@ -21,7 +21,7 @@ This method requires you to manually download and place the plugin files into th
     *   **Mac:** `~/Library/Application Support/koreader/plugins/`
 
 3.  **Create/Modify Configuration File:**
-    If necessary, create or modify your `configuration.lua` file at the root of your KOReader installation directory to include any desired settings for the new plugin. This step is only required if you need specific customizations.
+    If necessary, create or modify your `configuration.lua` file at the `assistant.koplugin` folder (your KOReader installation directory) to include any desired settings for the new plugin. This step is only required if you need specific customizations.
 
 -----
 
