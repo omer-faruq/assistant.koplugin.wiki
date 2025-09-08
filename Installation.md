@@ -27,17 +27,19 @@ This method requires you to manually download and place the plugin files into th
 
 ### Script Installation
 
-This method simplifies the installation process by using a script to download and set up the plugin automatically.
+The [gist repo](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595) is maintaing a installation script for the plugin.
+
+This method simplifies the installation process.
 
 1.  **Download the Installation Script:**
-    Download the [Install script](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/63ea172fb4f600b70456b7be11405fc29985dc7e/assi.sh) and save it as `assi` (without extension). Using a shorter name makes it easier and quicker to type into the terminal later.
+    Download the [Install script](https://gist.githubusercontent.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/d3527a3f3b1a8c9a0f169ebee8509f573b82057f/assi.sh) and save it as `assi` (without the extension, a shorter name makes it easier to type into the terminal later).
 
 2.  **Place the Script:**
     Transfer the `assi` script file to your KOReader installation directory. 
-    *   **Transfer Options:** You can transfer this file either by connecting your device to a PC via USB and copying the file, or by using KOReader's Cloud Storage service. If using Cloud Storage, ensure that you have configured it to display unsupported file types (like `.sh` files) so you can see and select `assi`.
+    *   **Transfer Options:** You can transfer this file either by connecting your device to a PC via USB, or by using KOReader's Cloud Storage service. If using Cloud Storage, ensure that you have set it to display unsupported file types (like `.sh` files) so you can see and select `assi`.
 
-3.  **Place Configuration File (if applicable):**
-    If you have a customized `configuration.lua` file, place it in the same KOReader installation directory. You can skip this step if you are installing the plugin for the first time or if you do not have personalized configurations.
+3.  **Place Configuration File :**
+    Prepare the `configuration.lua` file, place it in the same KOReader installation directory. You can skip this step if you are upgrading.
 
 4.  **Access KOReader Terminal:**
     Open KOReader on your device. Navigate to the `Main Menu` ->  `Tools` ->  `More Tools` ->  `Terminal emulator` ->  `Open terminal session`. This will launch a command-line interface within KOReader.
