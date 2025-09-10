@@ -111,6 +111,8 @@ This sub-section within `features` defines custom buttons and their associated A
     *   `{author}`: Book author from metadata.
     *   `{highlight}`: The currently selected/highlighted text.
     *   `{language}`: The `response_language` variable defined in the main `features` section.
+    *   `{user_input}`: User input from the input dialog
+    *   `{progress}` : The progress percentage of the book
 *   **Main Popup Display**: Custom buttons defined here can also be configured to display on the main popup, providing quick actions without entering the full assistant menu. (See `order` for arrangement).
 
     **Example:**
