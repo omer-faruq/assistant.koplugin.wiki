@@ -25,7 +25,7 @@ This method requires you to manually download and place the plugin files into th
 
 -----
 
-### Script Installation
+### Script Installation & Update
 
 The [gist repo](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595) is maintaing a installation script for the plugin.
 
