@@ -146,11 +146,11 @@ You can add new actions under the Assistant Menu like below:
         book_level_prompts = {         
             custom_feature_prompt_1 = {
                 visible = true,
-                use_book_text = true,
-                use_highlight_without_notebook = true,
-                use_highlight_with_notebook =false,
-                type="feature",
-                text= "Title of Custom Prompt 1",
+                use_book_text = true,                   --optional 
+                use_highlight_without_notebook = true,  --optional
+                use_highlight_with_notebook =false,    --optional
+                type="feature",                        --mandatory
+                text= "Title of Custom Prompt 1",      -- will be visible on the menu
                 description = "Description for Custom Prompt 1",
                 loading_message = "Loading Custom Prompt 1...",
                 system_prompt = "You are a helpful assistant. Always respond in Markdown format.",
