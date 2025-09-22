@@ -94,6 +94,14 @@ This sub-section within `features` allows for specific customization of the AI r
     *   `{author}`: Book author from metadata.
     *   `{progress}`: Reading progress percentage.
 *   **`language = "Turkish"`**: Sets the language for recap responses. If not set, it falls back to `dictionary_translate_to`.
+* Similarly you can customize other book-level prompts as well. Instead of `recap_config` you should use: 
+
+   * `xray_config`: For X-ray button 
+   * `book_info_config`:  For Book Information button
+   * `annotations_config` :  For "Highlight & Note Analysis" button 
+   * `summary_using_annotations_config`:  For "Summary Using Highlights & Notes" button 
+
+
 
 #### 4. `prompts` (Custom Button Actions)
 
@@ -156,3 +164,4 @@ You can add new actions under the Assistant Menu like below:
 
 
 You should have the `book_level_prompts`  below the `prompts` section inside the `features`
+
