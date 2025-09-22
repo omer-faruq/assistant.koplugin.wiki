@@ -145,7 +145,7 @@ You can add new actions under the Assistant Menu like below:
 
         book_level_prompts = {         
             custom_feature_prompt_1 = {
-                visible = true,
+                visible = true,                         --mandatory
                 use_book_text = true,                   --optional 
                 use_highlight_without_notebook = true,  --optional
                 use_highlight_with_notebook =false,    --optional
