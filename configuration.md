@@ -163,5 +163,5 @@ You can add new actions under the Assistant Menu like below:
         }
 
 
-You should have the `book_level_prompts`  below the `prompts` section inside the `features`
+You should have the `book_level_prompts` inside the `features` section. (You can add it below the `prompts` section.)
 
