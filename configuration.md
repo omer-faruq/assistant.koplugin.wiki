@@ -132,3 +132,27 @@ This sub-section within `features` defines custom buttons and their associated A
         -- ... other custom prompts
     }
     ```
+#### 5. Book-Level Custom Prompts
+You can add new actions under the Assistant Menu like below:
+
+        book_level_prompts = {         
+            custom_feature_prompt_1 = {
+                visible = true,
+                use_book_text = true,
+                use_highlight_without_notebook = true,
+                use_highlight_with_notebook =false,
+                type="feature",
+                text= "Title of Custom Prompt 1",
+                description = "Description for Custom Prompt 1",
+                loading_message = "Loading Custom Prompt 1...",
+                system_prompt = "You are a helpful assistant. Always respond in Markdown format.",
+                user_prompt =[[
+                I am reading {title} from {author}, up to now read {progress}.
+                Create ten question using book text. 
+                Try to have half of it from the highlights. 
+                Answer in {language}.]],
+            },
+        }
+
+
+You should have the `book_level_prompts`  below the `prompts` section inside the `features`
