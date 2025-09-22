@@ -155,8 +155,8 @@ You can add new actions under the Assistant Menu like below:
                 loading_message = "Loading Custom Prompt 1...",
                 system_prompt = "You are a helpful assistant. Always respond in Markdown format.",
                 user_prompt =[[
-                I am reading {title} from {author}, up to now read {progress}.
-                Create ten question using book text. 
+                I am reading {title} from {author}, up to now read {progress}%.
+                Create ten questions using the book text. 
                 Try to have half of it from the highlights. 
                 Answer in {language}.]],
             },
