@@ -54,6 +54,7 @@ This method simplifies the installation process.
         ```sh
         sh assi v1.07
         ```
+    *   **Updating:** To update to the latest code in the future, simply repeat this step.
 
 6.  **Restart KOReader:**
     After the script has finished executing (you will see the terminal prompt return), exit the terminal by tapping `X`. Then, press the `Quit` button. Finally, access the Top Left Button menu and choose `Exit` then `Restart KOReader` to ensure the new plugin is loaded correctly.
