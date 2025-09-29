@@ -32,7 +32,7 @@ The [gist repo](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595) 
 This method simplifies the installation process.
 
 1.  **Download the Installation Script:**
-    Download the [Install script](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/b5d2b1b6fda81eb6d9684e0a54ff079fb9e47430/assi.sh) and save it as `assi` (without the extension, a shorter name makes it easier to type into the terminal later).
+    Download the [Install script](https://gist.github.com/boypt/3a9ec68832f27df6d0d0efb913071595/raw/3c77b5af286185e7a9c5236f2779903d52ba0d9d/assi.sh) and save it as `assi` (without the extension, a shorter name makes it easier to type into the terminal later).
 
 2.  **Place the Script:**
     Transfer the `assi` script file to your KOReader installation directory. 
