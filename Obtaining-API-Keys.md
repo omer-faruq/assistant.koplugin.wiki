@@ -23,9 +23,9 @@ To enable web search features, you will need API keys from search providers. Bel
 
 | Platform API Key Pages | Free Usage Available? | Notes |
 | :---------------------------------------------------------------- | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [SerpAPI](https://serpapi.com/users/sign_up) | Limited | **Google Search Results API.** Easy-to-use API for real-time Google search data. Sign up with Google or GitHub. Offers a free trial with limited searches. |
-| [Tavily](https://app.tavily.com/) | Yes | **AI-friendly search engine.** Great for AI agents and RAG. Sign up and get your API key from the dashboard. **1,000 free credits every month. No credit card required.** |
-| [Exa.ai](https://dashboard.exa.ai/api-keys) | Yes (limited) | **Real-time web search for AI agents.** Strong for deep research and structured results. Create an account and generate your API key in the dashboard. |
+| [SerpAPI](https://serpapi.com/users/sign_up) | 250/month | **Google Search Results API.** Easy-to-use API for real-time Google search data. Sign up with Google or GitHub. Offers a free trial with limited searches. |
+| [Tavily](https://app.tavily.com/) | 1000/month | **AI-friendly search engine.** Great for AI agents and RAG. Sign up and get your API key from the dashboard. **1,000 free credits every month. No credit card required.** |
+| [Exa.ai](https://dashboard.exa.ai/api-keys) | 250/month | **Real-time web search for AI agents.** Strong for deep research and structured results. Create an account and generate your API key in the dashboard. |
 | SearXNG | Yes (Self-hosted) | **Free and private metasearch engine.** No API key needed. You run it yourself (often with Docker). Use your own instance URL (e.g., `http://localhost:8080`). Many public instances exist, but self-hosting is recommended for reliability and privacy. |
 
 **Important Note:** Free tiers have limits. Always check the official documentation for current pricing and policies. Self-hosted options like SearXNG give you more privacy but require some setup. 
