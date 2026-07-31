@@ -10,6 +10,8 @@ The `configuration.lua` file follows this basic structure:
 
 ```lua
 local CONFIGURATION = {
+    provider = "openai", -- Default AI provider profile
+
     provider_settings = {
         -- Provider-specific configurations
     },
@@ -19,6 +21,9 @@ local CONFIGURATION = {
         -- Feature-specific settings
         prompts = {
             -- Custom prompt definitions
+        },
+        book_level_prompts = {
+            -- Custom book-level prompt definitions
         }
     }
 }
@@ -28,140 +33,370 @@ return CONFIGURATION
 
 ### Key Configuration Sections
 
-#### 1. AI Provider Selection and Settings
+#### 1. AI Provider Selection
 
 The plugin supports multiple AI providers, each with distinct settings and profiles.
 
 *   **`provider`**: This top-level setting determines which AI provider profile will be used by default.
     *   **Syntax**: `provider = "openai"` or `provider = "openai_grok"`
-    *   **Profile Naming**: If a provider name contains an underscore (e.g., `openai_grok`), the first part (`openai`) is used as the handler, and the full name (`openai_grok`) refers to a specific profile under that handler. This allows for multiple configurations (profiles) for the same underlying API handler.
-    *   **UI Selection**: There is a planned feature to switch between different model profiles directly in the UI (currently not implemented).
+    *   **Naming Pattern**: Configuration keys follow the format `{handler}_{description}`. The part BEFORE the first underscore determines which API handler is used. The part AFTER the underscore is just a descriptive name. This allows multiple configurations using the same handler with different models, endpoints, or parameters.
+        *   Example: `openai_perplexity` → uses `openai` handler for Perplexity API
+        *   Example: `openai_grok` → uses `openai` handler for Grok API
+        *   Example: `anthropic_websearch` → uses `anthropic` handler with custom settings
+    *   To switch between profiles in the UI, use the provider switch in plugin settings (only profiles with `visible = true` are shown).
 
 *   **`provider_settings`**: This table contains detailed configurations for each AI provider profile.
-    *   **Structure**: Each key within `provider_settings` corresponds to a provider profile (e.g., `openai`, `openai_grok`).
-    *   **Defaults**: Settings here override the default values defined in `api_handlers/defaults.lua`.
     *   **Common Parameters**:
         *   `default = true` (optional): If the top-level `provider` is not explicitly set, the plugin will attempt to find a profile with `default = true`.
-        *   `visible = true` (optional): If set to `false`, this profile will not be shown in the profile switch UI.
-        *   `model`: The specific AI model to be used (e.g., `"api-model"`, `"grok-3-mini-fast"`).
+        *   `visible = true` (optional): If set to `false`, this profile will not be shown in the provider switch UI.
+        *   `model`: The specific AI model to use (e.g., `"gpt-5.4-mini"`, `"claude-3-5-haiku-latest"`).
         *   `base_url`: The API endpoint URL for the provider.
-        *   `api_key`: Your authentication key for the API. **Remember to keep your API keys secure.**
-        *   `additional_parameters`: A table for any other provider-specific parameters.
+        *   `api_key`: Your authentication key for the API. **Keep your API keys secure.**
+        *   `additional_parameters`: A table for any other provider-specific parameters (e.g., `temperature`, `max_tokens`).
 
-    **Example:**
-    ```lua
-    provider = "openai_grok", -- This profile will be active
+#### 2. Provider Configuration Examples
 
-    provider_settings = {
-        openai = {
-            default = true,
-            visible = true,
-            model = "api-model",
-            base_url = "URL_to_API",
-            api_key = "your-api-key",
-            additional_parameters = {
-              --.. other parameters
-            }
-        },
-        openai_grok = { -- Utilizes the OpenAI handler but for the Grok API
-            model = "grok-3-mini-fast", -- See: https://x.ai/api
-            base_url = "https://api.x.ai/v1/chat/completions",
-            api_key = "your-grok-api-key",
-        },
-        -- ... other AI providers (e.g., anthropic, gemini, openrouter, deepseek, ollama)
-    },
-    ```
+##### OpenAI (Chat Completions API)
+```lua
+openai = {
+    default = true,
+    visible = true,
+    model = "gpt-5.4-mini",
+    base_url = "https://api.openai.com/v1",
+    api_key = "your-openai-api-key",
+    additional_parameters = {
+        temperature = 0.7,
+        max_tokens = 4096
+    }
+}
+```
 
-#### 2. `features` Section (Optional Features)
+##### OpenAI Responses API (Newer `/v1/responses` endpoint)
+The `responses` handler uses OpenAI's newer Responses API with built-in tools. Built-in `web_search`: set `use_websearch = "builtin"` in plugin settings (no external search API key needed — the API handles search directly).
+
+Supported `additional_parameters`: `temperature`, `top_p`, `max_output_tokens`, `max_tokens`, `reasoning`, `reasoning_effort`, `store`.
+
+```lua
+responses_openai = {
+    visible = false,
+    model = "gpt-4o-mini",
+    base_url = "https://api.openai.com/v1",
+    api_key = "your-openai-api-key",
+    additional_parameters = {
+        -- temperature = 0.7,
+        -- max_output_tokens = 4096,  -- use max_output_tokens instead of max_tokens
+        -- reasoning = { effort = "medium" }, -- for reasoning models (o1, o3, etc.)
+        -- store = true,  -- store the response for use in the OpenAI dashboard
+    }
+}
+```
+
+You can also use the Responses API via OpenRouter:
+```lua
+responses_openrouter = {
+    visible = false,
+    model = "openai/gpt-oss-20b",
+    base_url = "https://openrouter.ai/api/v1",
+    api_key = "your-openrouter-api-key",
+    additional_parameters = {
+        max_output_tokens = 4096,
+    }
+}
+```
+
+##### Anthropic (Claude)
+```lua
+anthropic = {
+    visible = true,
+    model = "claude-3-5-haiku-latest",
+    base_url = "https://api.anthropic.com/v1",
+    api_key = "your-anthropic-api-key",
+    additional_parameters = {
+        anthropic_version = "2023-06-01",
+        max_tokens = 4096
+    }
+}
+```
+
+##### Anthropic with Built-in Web Search
+```lua
+anthropic_websearch = {
+    visible = false,
+    model = "claude-3-5-haiku-latest",
+    base_url = "https://api.anthropic.com/v1",
+    api_key = "your-anthropic-api-key",
+    additional_parameters = {
+        anthropic_version = "2023-06-01",
+        max_tokens = 4096,
+        tools = {
+            {
+                type = "web_search_20250305",
+                name = "web_search",
+                max_uses = 5,
+            },
+        }
+    }
+}
+```
+
+##### Google Gemini
+```lua
+gemini = {
+    model = "gemini-flash-latest",
+    base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
+    api_key = "your-gemini-api-key",
+    additional_parameters = {
+        -- temperature = 0.7,
+        -- max_tokens = 1048576,
+        -- Set to 0 to disable thinking. Recommended for gemini-2.5-* and newer,
+        -- where thinking is enabled by default.
+        thinking_budget = 0,
+    }
+}
+```
+
+##### Gemma 4 (via Google Gemini API)
+```lua
+gemini_gemma4 = {
+    model = "gemma-4-31b-it",
+    base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
+    api_key = "your-gemini-api-key",
+    additional_parameters = {
+        -- Note: gemma does NOT support thinking_budget option
+        thinking_config = { thinking_level = "minimal" },
+    }
+}
+```
+
+##### Gemma (via OpenAI-compatible API — Recommended for Gemma 4)
+The `gemma` handler automatically detects API type and filters out `<thought>` tags from Gemma 4 models. It works for both Gemma 2 and Gemma 4 models.
+
+**Option 1: Google's OpenAI-compatible API (Recommended for Gemma 4)**
+```lua
+gemma = {
+    visible = false,
+    model = "gemma-4-31b-it",
+    base_url = "https://generativelanguage.googleapis.com/v1beta/openai",
+    api_key = "your-gemini-api-key",
+    additional_parameters = {
+        thinking_config = { thinking_level = "minimal" },
+    }
+}
+```
+
+**Option 2: Ollama or other OpenAI-compatible API (for Gemma 2)**
+```lua
+gemma = {
+    model = "gemma-2-9b-it",
+    base_url = "http://localhost:11434/v1",
+    api_key = "gemma",
+    additional_parameters = {
+        temperature = 0.7,
+        max_tokens = 4096
+    }
+}
+```
+
+##### DeepSeek (OpenAI-Compatible Example)
+Most providers use the OpenAI-compatible handler. The configuration is essentially the same across providers — just swap `model`, `base_url`, and `api_key`. Here's DeepSeek as a representative example (supports thinking mode):
+
+```lua
+deepseek = {
+    visible = false,
+    model = "deepseek-v4-flash",
+    base_url = "https://api.deepseek.com/v1",
+    api_key = "your-deepseek-api-key",
+    additional_parameters = {
+        temperature = 0.7,
+        max_tokens = 4096,
+        -- Disable thinking mode for faster responses:
+        -- thinking = { type = "disabled" },
+        -- Or enable with budget control:
+        -- thinking = { type = "enabled", budget_tokens = 2000 },
+    }
+}
+```
+
+##### Other OpenAI-Compatible Providers
+
+The plugin also supports these providers out of the box. All follow the same pattern — configure `model`, `base_url`, `api_key`, and `additional_parameters` as needed.
+
+*   **OpenRouter** — `model = "google/gemini-2.0-flash-exp:free"`, `base_url = "https://openrouter.ai/api/v1"`. Supports optional [reasoning tokens](https://openrouter.ai/docs/use-cases/reasoning-tokens) via `reasoning = { effort = "high" }` or `reasoning = { max_tokens = 2000 }`.
+*   **xAI Grok** — `openai_grok`, `model = "grok"`, `base_url = "https://api.x.ai/v1"`
+*   **Groq** — `model = "llama-3.3-70b-versatile"`, `base_url = "https://api.groq.com/openai/v1"`. Free-tier rate-limit debounce: `groq_wait_seconds = 15`. For Qwen models, add `reasoning_effort = "none"` to disable reasoning.
+*   **Mistral** — `model = "mistral-small-latest"`, `base_url = "https://api.mistral.ai/v1"`
+*   **Perplexity** — `openai_perplexity`, `model = "sonar-pro"`, `base_url = "https://api.perplexity.ai"`. Also has a reasoning variant: `openai_perplexity_reasoning` with `model = "sonar-reasoning-pro"`.
+*   **Ollama** (local) — `model = "your-preferred-model"`, `base_url = "your-ollama-api-endpoint"`, `api_key = "ollama"`
+*   **GigaChat** — OAuth-based, requires `auth_url` in addition to `base_url` and `api_key`. See `configuration.sample.lua` for details.
+*   **Alibaba Cloud Model Studio (Qwen)** — `openai_modelstudio`, `model = "qwen3.6-flash"`. Supports `enable_thinking = false` to disable reasoning.
+*   **Azure OpenAI** — `openai_azure`, uses `endpoint` + `model` instead of `base_url`. Place `temperature` and `max_tokens` at the top level (not inside `additional_parameters`).
+
+#### 3. External Search API Configuration
+
+The plugin supports tool-calling web search via external search APIs. Configure at least one to enable web search functionality.
+
+##### SerpAPI
+Free tier: 250 searches/month. [https://serpapi.com/](https://serpapi.com/)
+```lua
+serpapi = {
+    api_key = "your-serp-api-key"
+}
+```
+
+##### Tavily
+Free tier: 1000 searches/month. [https://www.tavily.com/](https://www.tavily.com/)
+```lua
+tavilyapi = {
+    api_key = "your-tavily-api-key"
+}
+```
+
+##### SearXNG (Self-hosted, open source)
+[https://github.com/searxng/searxng](https://github.com/searxng/searxng)
+```lua
+searxngapi = {
+    base_url = "https://your-searxng-address"
+    -- no API key needed
+}
+```
+
+##### Exa.ai (Semantic search)
+Free tier: 100 searches/month. [https://exa.ai/](https://exa.ai/)
+```lua
+exaapi = {
+    api_key = "your-exa-api-key"
+}
+```
+
+> **Note:** When using the OpenAI Responses API (`responses` handler), built-in web search is handled directly by the API (set `use_websearch = "builtin"` in plugin settings). No external search API configuration is required in that case.
+
+#### 4. `features` Section (Optional Features)
 
 The `features` table controls various optional functionalities and display preferences of the plugin.
 
+##### Display Settings
 *   **`hide_highlighted_text = false`**: Set to `true` to hide the highlighted text at the top of the AI response display.
 *   **`hide_long_highlights = true`**: If `true`, hides highlighted text longer than `long_highlight_threshold`.
 *   **`long_highlight_threshold = 500`**: The character count considered "long" for `hide_long_highlights`.
-*   **`max_display_user_prompt_length = 100`**: Maximum characters of the user's prompt to display in the result window. Set to `0` or `nil` for no limit.
-*   **`system_prompt = "You are a helpful assistant..."`**: Custom system prompt for the main "Ask" button. Set to `nil` to disable and use the default.
-*   **`render_markdown = true`**: Enables Markdown rendering for AI responses for improved readability.
-*   **`updater_disabled = false`**: Set to `true` to disable the update check functionality.
+*   **`system_prompt = "You are a helpful AI assistant. Always respond in Markdown format."`**: Custom system prompt for the main "Ask" button. Set to `nil` to disable and use the default.
 
-#### 3. `recap_config` (AI Recap Configuration)
+##### Updates
+*   **`updater_disabled = false`**: Set to `true` to disable the update check.
+*   **`update_check_url`**: URL for checking latest release (defaults to GitHub releases API).
+*   **`ota_github_base = "https://github.com"`**: GitHub proxy base URL for OTA updates.
+*   **`ota_github_repo = "omer-faruq/assistant.koplugin"`**: GitHub repository for OTA updates.
 
-This sub-section within `features` allows for specific customization of the AI recap functionality.
+##### Analysis & Logging
+*   **`default_folder_for_logs = nil`**: Set the default folder for auto-saved logs. `nil` uses the same folder as the book. Examples: `"/mnt/onboard/logs/"` for Kobo, `"/mnt/us/documents/logs/"` for Kindle.
+*   **`max_text_length_for_analysis = 100000`**: Max text length to use on X-Ray/Recap/Book analysis.
+*   **`max_page_size_for_analysis = 250`**: Maximum page size for page-based documents (e.g., PDF) in analysis.
 
-*   **`system_prompt = "You are a book recap giver with entertaining tone..."`**: Custom system prompt for AI recaps.
-*   **`user_prompt = "{title} by {author} that has been {progress}% read..."`**: Custom user prompt template. This template supports placeholders:
-    *   `{title}`: Book title from metadata.
-    *   `{author}`: Book author from metadata.
-    *   `{progress}`: Reading progress percentage.
-*   **`language = "Turkish"`**: Sets the language for recap responses. If not set, it falls back to `dictionary_translate_to`.
-* Similarly you can customize other book-level prompts as well. Instead of `recap_config` you should use: 
+##### AI Recap Configuration (`recap_config`)
+Override the default recap prompt:
+```lua
+recap_config = {
+    system_prompt = "",
+    user_prompt = ""
+}
+```
 
-   * `xray_config`: For X-ray button 
-   * `book_info_config`:  For Book Information button
-   * `annotations_config` :  For "Highlight & Note Analysis" button 
-   * `summary_using_annotations_config`:  For "Summary Using Highlights & Notes" button 
+Supported placeholders: `{title}`, `{author}`, `{progress}`.
 
+Similarly, you can customize other book-level prompts using the same pattern:
+*   `xray_config` — For X-Ray button
+*   `book_info_config` — For Book Information button
+*   `annotations_config` — For "Highlight & Note Analysis" button
+*   `summary_using_annotations_config` — For "Summary Using Highlights & Notes" button
 
+#### 5. Term X-Ray & LexRank Configuration
 
-#### 4. `prompts` (Custom Button Actions)
+Term X-Ray uses the LexRank algorithm to identify and rank important sentences, providing intelligent context for AI analysis of characters, objects, places, concepts, and other terms.
+
+##### Context Expansion
+Controls how many surrounding sentences are included around matching sentences:
+*   **`term_xray_context_sentences_before = 5`**: Sentences to include BEFORE matching sentences (captures descriptions, setup).
+*   **`term_xray_context_sentences_after = 5`**: Sentences to include AFTER matching sentences (captures effects, consequences).
+
+These help capture pronouns and narrative context that the LLM needs for complete analysis. Increase to 3+ for complex magic systems or concepts; decrease to 1 for quick summaries.
+
+##### LexRank Algorithm Settings
+*   **`lexrank_max_sentences = 2500`**: How many sentences to process. Suggested values: 1000–2000 (fast), 2500 (recommended), 5000+ (exhaustive).
+*   **`lexrank_min_selection_percentage = 0.99`**: What percentage of high-ranking sentences should be selected? 0.70 = conservative, 0.90 = balanced, 0.99 = comprehensive.
+*   **`lexrank_max_selection_percentage = 1.0`**: Upper bound on sentence selection. 0.85 = conservative, 1.0 = includes all available context.
+
+##### LexRank Relevance Thresholds
+*   **`lexrank_threshold_term_specific = 0.01`**: Relevance threshold for sentences containing the searched term. Lower = more inclusive. Range: 0.005 (exhaustive) to 0.05 (strict).
+*   **`lexrank_threshold_general = 0.01`**: Relevance threshold for general context sentences. Same range as above.
+*   **`lexrank_threshold_very_inclusive = 0.005`**: Fallback threshold when not enough sentences are found. Very permissive.
+
+##### Term-Specific Context
+*   **`term_filter_context_window = 15`**: How many surrounding sentences to include around term mentions. 5 = minimal, 10 = moderate, 15+ = extensive (full scene/paragraph).
+*   **`term_xray_max_characters = 100000`**: Hard character limit for total context sent to LLM. Controls token usage. 50000 ≈ 12k tokens, 100000 ≈ 25k tokens (recommended), 200000 ≈ 50k tokens.
+
+#### 6. `prompts` (Custom Quick-Action Buttons)
 
 This sub-section within `features` defines custom buttons and their associated AI prompts, allowing for quick access to specific AI functionalities.
 
 *   **Structure**: Each entry under `prompts` is an object with a unique `prompt_id`.
-*   **`prompt_id`**: A unique identifier for your custom prompt (e.g., `summary_prompt`, `explain_term`).
 *   **Parameters**:
-    *   `text = "prompt_name"`: The text displayed on the custom button in the UI.
-    *   `order = 1`: An integer to adjust the display order of custom buttons. Lower numbers appear first.
-    *   `system_prompt = "You are a helpful assistant that ...."`: A specific system prompt for this custom button. If not set, it defaults to `"You are a helpful assistant."`.
-    *   `user_prompt = "Please ... in {language}: "`: The user prompt template for this custom button.
+    *   `text = "Prompt Title"`: The text displayed on the custom button in the UI.
+    *   `order = 50`: An integer to adjust the display order. Lower numbers appear first.
+    *   `visible = true`: Set to `false` to hide the prompt from all popups.
+    *   `show_on_main_popup = true`: Whether the prompt appears in the main popup.
+    *   `show_on_dictionary_popup = true`: Whether the prompt appears in the dictionary popup (max 3 including built-in ones).
+    *   `system_prompt = "You are a helpful assistant."`: A specific system prompt for this custom button.
+    *   `user_prompt = "describe the following text in detail: {highlight}"`: The user prompt template.
+
 *   **Available Placeholders for `user_prompt`**:
     *   `{title}`: Book title from metadata.
     *   `{author}`: Book author from metadata.
     *   `{highlight}`: The currently selected/highlighted text.
-    *   `{language}`: The `response_language` variable defined in the main `features` section.
-    *   `{user_input}`: User input from the input dialog
-    *   `{progress}` : The progress percentage of the book
-*   **Main Popup Display**: Custom buttons defined here can also be configured to display on the main popup, providing quick actions without entering the full assistant menu. (See `order` for arrangement).
+    *   `{language}`: The response language from plugin settings.
+    *   `{user_input}`: User input from the input dialog.
+    *   `{progress}`: The reading progress percentage.
 
-    **Example:**
-    ```lua
-    prompts = {
-        summary_prompt = {
-            text = "Summarize",
-            order = 1,
-            system_prompt = "You are a concise summarizer.",
-            user_prompt = "Summarize the following in {language}: {highlight}"
-        },
-        explain_term = {
-            text = "Explain Term",
-            order = 2,
-            user_prompt = "Explain this term in simple {language}: {highlight}"
-        },
-        -- ... other custom prompts
-    }
-    ```
-#### 5. Book-Level Custom Prompts
-You can add new actions under the Assistant Menu like below:
+**Example:**
+```lua
+prompts = {
+    -- Hide unwanted built-in prompts:
+    -- simplify = { visible = false },
 
-        book_level_prompts = {         
-            custom_feature_prompt_1 = {
-                visible = true,                         --mandatory
-                use_book_text = true,                   --optional 
-                use_highlight_without_notebook = true,  --optional
-                use_highlight_with_notebook =false,    --optional
-                type="feature",                        --mandatory
-                text= "Title of Custom Prompt 1",      -- will be visible on the menu
-                description = "Description for Custom Prompt 1",
-                loading_message = "Loading Custom Prompt 1...",
-                system_prompt = "You are a helpful assistant. Always respond in Markdown format.",
-                user_prompt =[[
-                I am reading {title} from {author}, up to now read {progress}%.
-                Create ten questions using the book text. 
-                Try to have half of it from the highlights. 
-                Answer in {language}.]],
-            },
-        }
+    -- Add a custom prompt:
+    myprompt = {
+        text = "Prompt Title",
+        order = 50,
+        show_on_main_popup = true,
+        system_prompt = "you are a helpful assistant.",
+        user_prompt = "describe the following text in detail: {highlight}",
+    },
+}
+```
 
+#### 7. `book_level_prompts` (Book-Level Custom Actions)
 
-You should have the `book_level_prompts` inside the `features` section. (You can add it below the `prompts` section.)
+You can add new actions under the Assistant Menu:
 
+```lua
+book_level_prompts = {
+    custom_feature_prompt_1 = {
+        visible = true,                          -- mandatory
+        type = "feature",                        -- mandatory
+        text = "Title of Custom Prompt 1",       -- visible on the menu
+        description = "Description for Custom Prompt 1",
+        loading_message = "Loading Custom Prompt 1...",
+        use_book_text = true,                    -- optional: include full book text
+        use_highlight_without_notebook = true,   -- optional: include highlights (no notebook)
+        use_highlight_with_notebook = false,      -- optional: include highlights with notebook context
+        system_prompt = "You are a helpful assistant. Always respond in Markdown format.",
+        user_prompt = [[
+I am reading {title} from {author}, up to now read {progress}%.
+Create ten questions using the book text.
+Try to have half of it from the highlights.
+Answer in {language}.]],
+    },
+}
+```
+
+Place `book_level_prompts` inside the `features` section (below the `prompts` section).
+
+Available placeholders for `user_prompt`: `{title}`, `{author}`, `{highlight}`, `{language}`, `{user_input}`, `{progress}`.
