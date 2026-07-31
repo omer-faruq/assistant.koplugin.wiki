@@ -1,32 +1,60 @@
-### Obtaining API Keys for AI Providers
+## Obtaining API Keys
 
-To utilize the full capabilities of the plugin, you will need to obtain API keys from your chosen AI providers. Below is a list of popular platforms with direct links to their API key management pages, along with important notes regarding their services and whether free usage options are available.
+To use the plugin, you need API keys from your chosen AI provider and optionally from a search provider. Below are direct links and notes for each supported platform.
 
-| Platform API Key Pages                                            | Free Usage Available? | Notes                                                                                                                                                                                                                                                                                                                                     |
-| :---------------------------------------------------------------- | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [OpenAI](https://platform.openai.com/api-keys)                    | No     | **Primary service: ChatGPT.** A leading provider offering a wide range of powerful models for various AI tasks. Offers a limited free tier for new users, after which usage is paid.                                                                                                                                               |
-| [Gemini](https://aistudio.google.com/app/apikey)                  | Yes                   | **Google's Advanced AI.** Provides access to Gemini models, known for their multimodal capabilities. **Offers a generous free tier for developers.**                                                                                                                                                                                    |
-| [Claude / Anthropic](https://console.anthropic.com/settings/keys) | No     | **AI for complex reasoning and conversation.** Specializes in safe and helpful AI systems. Often provides a limited free tier or initial credits, after which usage is paid.                                                                                                                                                         |
-| [DeepSeek](https://platform.deepseek.com/api_keys)                | No     | **Multilingual AI, with a strong focus on Chinese.** Excellent for diverse language applications.                                                                                                                                                                                      |
-| [Groq](https://console.groq.com/keys)                             | Yes                   | **Ultra-fast AI for real-time use.** Known for its high-speed inference. **Offers free usage for developers, making it an excellent option for getting started.**                                                                                                                                                                        |
-| [Mistral AI](https://console.mistral.ai/api-keys)                 | Yes                   | **Efficient and accurate AI models.** Provides powerful and cost-effective solutions. **Offers free credit or a free tier for developers, allowing for initial experimentation without charge.**                                                                                                                                          |
-| [OpenRouter](https://openrouter.ai/settings/keys)                 | Yes                   | **Unified API for multiple models.** OpenRouter acts as a gateway to various AI models from different providers (including some listed above and more), often allowing for a single API key to access many services. **OpenRouter often provides free credits or free tiers for many of the models it hosts.**                                 |
-| Ollama                                                            | Yes (Local)           | **Local AI models.** For Ollama, an API key is not required as it runs models directly on your local machine. Simply use a placeholder value like `ollama` in your configuration where an API key would normally go. This offers a private and offline AI experience with no external costs for model usage (though hardware costs apply). |
+---
 
-*   **Important Note:** While some platforms offer free tiers or credits, usage beyond these limits will incur charges. Policies can change, so please refer to each platform's official documentation for their most up-to-date pricing and free usage policies before significant use.
+### AI Providers
 
+| Platform | API Key Page | Free Tier | Notes |
+|---|---|---|---|
+| **OpenAI** | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | Limited | Official API for GPT models. New accounts get limited free credits; practical use usually requires prepaid credits (≥$5). ChatGPT Plus is a separate product and does not include API access. |
+| **Anthropic (Claude)** | [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) | Trial credit | Claude API via Claude Console. New accounts often receive a one-time ~$5 trial credit (region-dependent). Claude.ai Free/Pro/Max are chat products — no API keys there. |
+| **Google Gemini** | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | **Yes** | Free tier on Google AI Studio with generous token limits on many models. No credit card required for the free tier. One of the best no-cost options to start with. |
+| **DeepSeek** | [platform.deepseek.com](https://platform.deepseek.com) | **Yes** | OpenAI-compatible API with very low token prices. New signups typically receive free tokens (~5M, valid ~30 days). No credit card required initially. Confirm current amounts in the console. |
+| **OpenRouter** | [openrouter.ai/keys](https://openrouter.ai/keys) | **Yes** | Unified gateway to 400+ models. Free models available with rate limits (~50 req/day without credits). One API key routes to many providers. |
+| **Groq** | [console.groq.com/keys](https://console.groq.com/keys) | **Yes** | Ultra-fast LPU inference. Free plan with model-specific rate limits (RPM/RPD/TPM). Paid Developer plan for higher limits. Great for getting started. |
+| **Mistral AI** | [console.mistral.ai/api-keys](https://console.mistral.ai/api-keys) | **Yes** | European provider. Free mode by default (no credit card) for evaluation and prototyping with rate limits. |
+| **Perplexity** | [console.perplexity.ai](https://console.perplexity.ai) | Pay-as-you-go | AI search / Sonar API, OpenAI-compatible. No free allowance documented; fund your account for API usage. Perplexity Pro subscription is separate from API billing. |
+| **GigaChat (Sber)** | [developers.sber.ru/studio](https://developers.sber.ru/studio/) | **Yes** | Russian provider. Large free token buckets for individuals (hundreds of millions across models over 12 months). Requires Sber ID. Authentication: Authorization key → OAuth token. |
+| **Alibaba Model Studio (Qwen)** | [modelstudio.console.alibabacloud.com](https://modelstudio.console.alibabacloud.com/) | **Yes** | Qwen models via DashScope/Model Studio. New users get free quota (~1M tokens/model, ~90 days) in eligible regions (Beijing/Singapore). Keys are region-specific. |
+| **Azure OpenAI** | [portal.azure.com](https://portal.azure.com) → Azure OpenAI | Trial credit | Microsoft-hosted OpenAI models. Azure free accounts include $200 credit (30 days). Requires creating a resource, deploying a model, and getting the endpoint + key. Not a simple free LLM tier. |
+| **Ollama** | N/A (local) | **Yes** | Runs models directly on your machine. No API key needed — use `"ollama"` as a placeholder in config. Point `base_url` at your Ollama host (e.g., `http://localhost:11434/v1`). |
 
+> **Note:** Free tiers and policies change. Always check each platform's official documentation for current pricing before significant use.
 
-### Obtaining API Keys for Search Providers
+---
 
-To enable web search features, you will need API keys from search providers. Below is a simple table with popular options, direct links, and notes.
+### Search Providers
 
-| Platform API Key Pages | Free Usage Available? | Notes |
-| :---------------------------------------------------------------- | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [SerpAPI](https://serpapi.com/users/sign_up) | 250/month | **Google Search Results API.** Easy-to-use API for real-time Google search data. Sign up with Google or GitHub. Offers a free trial with limited searches. |
-| [Tavily](https://app.tavily.com/) | 1000/month | **AI-friendly search engine.** Great for AI agents and RAG. Sign up and get your API key from the dashboard. **1,000 free credits every month. No credit card required.** |
-| [Exa.ai](https://dashboard.exa.ai/api-keys) | 250/month | **Real-time web search for AI agents.** Strong for deep research and structured results. Create an account and generate your API key in the dashboard. |
-| SearXNG | Yes (Self-hosted) | **Free and private metasearch engine.** No API key needed. You run it yourself (often with Docker). Use your own instance URL (e.g., `http://localhost:8080`). Many public instances exist, but self-hosting is recommended for reliability and privacy. |
+To enable web search features, configure at least one search API:
 
-**Important Note:** Free tiers have limits. Always check the official documentation for current pricing and policies. Self-hosted options like SearXNG give you more privacy but require some setup. 
+| Platform | API Key Page | Free Tier | Notes |
+|---|---|---|---|
+| **SerpAPI** | [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key) | 250/month | Google Search results API. Sign up with Google or GitHub. Free plan: 250 searches/month at low throughput. |
+| **Tavily** | [app.tavily.com](https://app.tavily.com) | **1,000/month** | AI-friendly search API built for agents and RAG. No credit card required for the free tier. |
+| **Exa.ai** | [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys) | $10/month credit | Semantic/neural web search for AI apps. $20 signup credits + $10/month free-tier credits, then pay-as-you-go. |
+| **SearXNG** | N/A (self-hosted) | **Yes** | Open-source metasearch engine. Run your own instance (Docker recommended). No API key — just configure your instance URL. Free and private. |
 
+> **Note:** When using the OpenAI Responses API (`responses` handler), built-in web search is handled directly by the API. No external search provider configuration is needed. See the [Configuration Reference](https://github.com/omer-faruq/assistant.koplugin/wiki/configuration).
+
+---
+
+### Quick Reference: Direct Links
+
+| Provider | Console / Keys | Docs / Pricing |
+|---|---|---|
+| OpenAI | [API Keys](https://platform.openai.com/api-keys) | [Billing](https://platform.openai.com/settings/organization/billing) |
+| Anthropic | [Keys](https://platform.claude.com/settings/keys) | [Console](https://platform.claude.com) |
+| Google Gemini | [AI Studio](https://aistudio.google.com/apikey) | [API Docs](https://ai.google.dev/gemini-api/docs/api-key) |
+| DeepSeek | [Platform](https://platform.deepseek.com) | [API Docs](https://api-docs.deepseek.com) |
+| OpenRouter | [Keys](https://openrouter.ai/keys) | [Pricing](https://openrouter.ai/pricing) |
+| Groq | [Console](https://console.groq.com/keys) | [Docs](https://console.groq.com/docs) |
+| Mistral | [Console](https://console.mistral.ai/api-keys) | [La Plateforme](https://console.mistral.ai) |
+| Perplexity | [Console](https://console.perplexity.ai) | [Docs](https://docs.perplexity.ai) |
+| GigaChat | [Studio](https://developers.sber.ru/studio/) | [Docs](https://developers.sber.ru/docs/ru/gigachat/) |
+| Alibaba/Qwen | [Get API Key](https://www.alibabacloud.com/help/en/model-studio/get-api-key) | [Free Quota](https://www.alibabacloud.com/help/en/model-studio/new-free-quota) |
+| Azure OpenAI | [Portal](https://portal.azure.com) | [Create Resource](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource) |
+| SerpAPI | [Manage Key](https://serpapi.com/manage-api-key) | [Pricing](https://serpapi.com/pricing) |
+| Tavily | [Dashboard](https://app.tavily.com) | [Credits](https://docs.tavily.com/documentation/api-credits) |
+| Exa | [API Keys](https://dashboard.exa.ai/api-keys) | [Pricing](https://exa.ai/pricing) |
