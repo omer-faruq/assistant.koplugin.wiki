@@ -1,12 +1,5 @@
 ## Installation Guide
 
-This guide provides two methods for installing the plugin: an automatic script-based installation and a manual installation.
----
-
-### Manual Installation
-
-This method requires you to manually download and place the plugin files into the correct directory.
-
 1.  **Download the Plugin Files:**
     - Visit [github release](https://github.com/omer-faruq/assistant.koplugin/releases).
     - Download the release zip from `Assets`.
