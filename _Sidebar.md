@@ -2,5 +2,4 @@
 * [Configuration](configuration)
   - [Obtaining API Keys](Obtaining-API-Keys)
   - [Choose AI Models](AI-Models)
-  - [Full Markdown Support](Full-Markdown-Support)
 * [Miscellaneous Tips](Miscellaneous-Tips)
