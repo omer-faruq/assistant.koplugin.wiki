@@ -49,6 +49,7 @@ The plugin supports multiple AI providers, each with distinct settings and profi
     *   **Common Parameters**:
         *   `default = true` (optional): Marks the default profile. It applies when neither the saved UI selection nor the top-level `provider` selects a profile.
         *   `visible = true` (optional): If set to `false`, this profile will not be shown in the provider switch UI.
+        *   `display_name = "My Label"` (optional): Shown in menus and the provider switch instead of the raw config key. Useful to tell apart multiple profiles using the same handler.
         *   `model`: The specific AI model to use (e.g., `"gpt-5.4-mini"`, `"claude-3-5-haiku-latest"`).
         *   `base_url`: The API endpoint URL for the provider.
         *   `api_key`: Your authentication key for the API. **Keep your API keys secure.**
@@ -59,6 +60,7 @@ The plugin supports multiple AI providers, each with distinct settings and profi
 ##### OpenAI (Chat Completions API)
 ```lua
 openai = {
+    display_name = "OpenAI",
     default = true,
     visible = true,
     model = "gpt-5.4-mini",
@@ -78,6 +80,7 @@ Supported `additional_parameters`: `temperature`, `top_p`, `max_output_tokens`, 
 
 ```lua
 responses_openai = {
+    display_name = "OpenAI Responses",
     visible = false,
     model = "gpt-4o-mini",
     base_url = "https://api.openai.com/v1",
@@ -94,6 +97,7 @@ responses_openai = {
 You can also use the Responses API via OpenRouter:
 ```lua
 responses_openrouter = {
+    display_name = "OpenRouter Responses",
     visible = false,
     model = "openai/gpt-oss-20b",
     base_url = "https://openrouter.ai/api/v1",
@@ -107,6 +111,7 @@ responses_openrouter = {
 ##### Anthropic (Claude)
 ```lua
 anthropic = {
+    display_name = "Claude",
     visible = true,
     model = "claude-3-5-haiku-latest",
     base_url = "https://api.anthropic.com/v1",
@@ -121,6 +126,7 @@ anthropic = {
 ##### Anthropic with Built-in Web Search
 ```lua
 anthropic_websearch = {
+    display_name = "Claude Web Search",
     visible = false,
     model = "claude-3-5-haiku-latest",
     base_url = "https://api.anthropic.com/v1",
@@ -142,6 +148,7 @@ anthropic_websearch = {
 ##### Google Gemini
 ```lua
 gemini = {
+    display_name = "Gemini",
     model = "gemini-flash-latest",
     base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
     api_key = "your-gemini-api-key",
