@@ -70,6 +70,37 @@ return CONFIGURATION
 
 > **Naming pattern**: Configuration keys follow the format `{handler}_{description}`. The part before the first underscore selects the API handler. For example, `openai_perplexity` uses the `openai` handler for the Perplexity API. This allows multiple profiles for the same handler. Only four handlers accept new configurations: `openai`, `anthropic`, `gemini`, `responses` — any OpenAI-compatible endpoint (DeepSeek, OpenRouter, Ollama, Mistral, ...) uses the `openai` handler with its own `base_url`.
 
+#### Using OpenAI-Compatible APIs
+
+The plugin supports any OpenAI-compatible API through a flexible naming pattern. Configuration keys follow the format `{handler}_{description}`, where:
+- **handler**: The API handler to use (e.g., `openai`, `anthropic`, `gemini`)
+- **description**: Any descriptive name for your configuration (e.g., `perplexity`, `grok`, `local`)
+
+**Examples:**
+- `openai_perplexity` → uses the `openai` handler for Perplexity API
+- `openai_grok` → uses the `openai` handler for Grok API
+- `anthropic_websearch` → uses the `anthropic` handler with web search enabled
+
+You can create multiple configurations using the same handler with different settings. The part before the first underscore determines which handler is used.
+
+In the UI, this is the same as picking the `OpenAI` preset and replacing the Base URL — use `Clear` to start from a blank URL if needed.
+
+Here is another minimal example using Gemini (either example alone is enough to get started):
+
+```lua
+local CONFIGURATION = {
+    provider_settings = {
+        gemini = {
+            model = "gemini-2.5-flash",
+            base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
+            api_key = "your-gemini-api-key",
+        },
+    },
+}
+
+return CONFIGURATION
+```
+
 For a complete list of supported providers and all available options, see the [Configuration Reference](https://github.com/omer-faruq/assistant.koplugin/wiki/configuration).
 
 ### 4. Restart KOReader
