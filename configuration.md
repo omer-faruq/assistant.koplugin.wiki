@@ -10,7 +10,8 @@ The `configuration.lua` file follows this basic structure:
 
 ```lua
 local CONFIGURATION = {
-    provider = "openai", -- Default AI provider profile
+    -- No `provider` key needed: the active profile is the one marked with
+    -- `default = true` below (switch profiles anytime from the plugin's Settings UI).
 
     provider_settings = {
         -- Provider-specific configurations
@@ -37,17 +38,16 @@ return CONFIGURATION
 
 The plugin supports multiple AI providers, each with distinct settings and profiles.
 
-*   **`provider`**: This top-level setting determines which AI provider profile will be used by default.
-    *   **Syntax**: `provider = "openai"` or `provider = "openai_grok"`
+*   **`provider`** (optional override): If set (e.g. `provider = "openai"` or `provider = "openai_grok"`), it takes precedence over the `default = true` profile. The full fallback order is: saved UI selection → `provider` → profile with `default = true` → any enabled profile.
     *   **Naming Pattern**: Configuration keys follow the format `{handler}_{description}`. The part BEFORE the first underscore determines which API handler is used. The part AFTER the underscore is just a descriptive name. This allows multiple configurations using the same handler with different models, endpoints, or parameters.
         *   Example: `openai_perplexity` → uses `openai` handler for Perplexity API
         *   Example: `openai_grok` → uses `openai` handler for Grok API
         *   Example: `anthropic_websearch` → uses `anthropic` handler with custom settings
-    *   To switch between profiles in the UI, use the provider switch in plugin settings (only profiles with `visible = true` are shown).
+    *   To switch between profiles in the UI, use the provider switch in plugin settings (a profile is hidden only when `visible = false`).
 
 *   **`provider_settings`**: This table contains detailed configurations for each AI provider profile.
     *   **Common Parameters**:
-        *   `default = true` (optional): If the top-level `provider` is not explicitly set, the plugin will attempt to find a profile with `default = true`.
+        *   `default = true` (optional): Marks the default profile. It applies when neither the saved UI selection nor the top-level `provider` selects a profile.
         *   `visible = true` (optional): If set to `false`, this profile will not be shown in the provider switch UI.
         *   `model`: The specific AI model to use (e.g., `"gpt-5.4-mini"`, `"claude-3-5-haiku-latest"`).
         *   `base_url`: The API endpoint URL for the provider.
@@ -147,7 +147,7 @@ gemini = {
     api_key = "your-gemini-api-key",
     additional_parameters = {
         -- temperature = 0.7,
-        -- max_tokens = 1048576,
+        -- maxOutputTokens = 1048576,
         -- Set to 0 to disable thinking. Recommended for gemini-2.5-* and newer,
         -- where thinking is enabled by default.
         thinking_budget = 0,
@@ -155,41 +155,39 @@ gemini = {
 }
 ```
 
-##### Gemma 4 (via Google Gemini API)
-```lua
-gemini_gemma4 = {
-    model = "gemma-4-31b-it",
-    base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
-    api_key = "your-gemini-api-key",
-    additional_parameters = {
-        -- Note: gemma does NOT support thinking_budget option
-        thinking_config = { thinking_level = "minimal" },
-    }
-}
-```
+##### Gemma (via Gemini or OpenAI-Compatible API)
+Use the `gemini_*` or `openai_*` key form (the bare `gemma` key is legacy). For Gemma 4, Google's OpenAI-compatible endpoint is recommended:
 
-##### Gemma (via OpenAI-compatible API — Recommended for Gemma 4)
-The `gemma` handler automatically detects API type and filters out `<thought>` tags from Gemma 4 models. It works for both Gemma 2 and Gemma 4 models.
-
-**Option 1: Google's OpenAI-compatible API (Recommended for Gemma 4)**
 ```lua
-gemma = {
+openai_gemma4 = {
+    display_name = "Gemma 4",
     visible = false,
     model = "gemma-4-31b-it",
     base_url = "https://generativelanguage.googleapis.com/v1beta/openai",
     api_key = "your-gemini-api-key",
+}
+```
+
+**Option 2: native Gemini API**
+```lua
+gemini_gemma4 = {
+    display_name = "Gemma 4",
+    model = "gemma-4-31b-it",
+    base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
+    api_key = "your-gemini-api-key",
     additional_parameters = {
-        thinking_config = { thinking_level = "minimal" },
+        thinkingConfig = { thinkingLevel = "minimal" },
     }
 }
 ```
 
-**Option 2: Ollama or other OpenAI-compatible API (for Gemma 2)**
+**Option 3: Ollama or other OpenAI-compatible API (for Gemma 2)**
 ```lua
-gemma = {
+openai_gemma_ollama = {
+    display_name = "Gemma 2 (Ollama)",
     model = "gemma-2-9b-it",
     base_url = "http://localhost:11434/v1",
-    api_key = "gemma",
+    api_key = "ollama",
     additional_parameters = {
         temperature = 0.7,
         max_tokens = 4096
@@ -198,10 +196,11 @@ gemma = {
 ```
 
 ##### DeepSeek (OpenAI-Compatible Example)
-Most providers use the OpenAI-compatible handler. The configuration is essentially the same across providers — just swap `model`, `base_url`, and `api_key`. Here's DeepSeek as a representative example (supports thinking mode):
+Most providers use the OpenAI-compatible handler. The configuration is essentially the same across providers — just swap `model`, `base_url`, and `api_key`. Here's DeepSeek as a representative example:
 
 ```lua
-deepseek = {
+openai_deepseek = {
+    display_name = "DeepSeek",
     visible = false,
     model = "deepseek-v4-flash",
     base_url = "https://api.deepseek.com/v1",
@@ -211,8 +210,6 @@ deepseek = {
         max_tokens = 4096,
         -- Disable thinking mode for faster responses:
         -- thinking = { type = "disabled" },
-        -- Or enable with budget control:
-        -- thinking = { type = "enabled", budget_tokens = 2000 },
     }
 }
 ```
@@ -221,15 +218,15 @@ deepseek = {
 
 The plugin also supports these providers out of the box. All follow the same pattern — configure `model`, `base_url`, `api_key`, and `additional_parameters` as needed.
 
-*   **OpenRouter** — `model = "google/gemini-2.0-flash-exp:free"`, `base_url = "https://openrouter.ai/api/v1"`. Supports optional [reasoning tokens](https://openrouter.ai/docs/use-cases/reasoning-tokens) via `reasoning = { effort = "high" }` or `reasoning = { max_tokens = 2000 }`.
-*   **xAI Grok** — `openai_grok`, `model = "grok"`, `base_url = "https://api.x.ai/v1"`
-*   **Groq** — `model = "llama-3.3-70b-versatile"`, `base_url = "https://api.groq.com/openai/v1"`. Free-tier rate-limit debounce: `groq_wait_seconds = 15`. For Qwen models, add `reasoning_effort = "none"` to disable reasoning.
-*   **Mistral** — `model = "mistral-small-latest"`, `base_url = "https://api.mistral.ai/v1"`
+*   **OpenRouter** — `openai_openrouter`, `model = "google/gemini-2.0-flash-exp:free"`, `base_url = "https://openrouter.ai/api/v1"`. Supports optional [reasoning tokens](https://openrouter.ai/docs/use-cases/reasoning-tokens) via `reasoning = { effort = "high" }` or `reasoning = { max_tokens = 2000 }`.
+*   **xAI Grok** — `openai_grok`, `model = "grok-4-latest"`, `base_url = "https://api.x.ai/v1"`
+*   **Groq** — `openai_groq`, `model = "llama-3.3-70b-versatile"`, `base_url = "https://api.groq.com/openai/v1"`. For Qwen models, add `reasoning_effort = "none"` to disable reasoning.
+*   **Mistral** — `openai_mistral`, `model = "mistral-small-latest"`, `base_url = "https://api.mistral.ai/v1"`
 *   **Perplexity** — `openai_perplexity`, `model = "sonar-pro"`, `base_url = "https://api.perplexity.ai"`. Also has a reasoning variant: `openai_perplexity_reasoning` with `model = "sonar-reasoning-pro"`.
-*   **Ollama** (local) — `model = "your-preferred-model"`, `base_url = "your-ollama-api-endpoint"`, `api_key = "ollama"`
-*   **GigaChat** — OAuth-based, requires `auth_url` in addition to `base_url` and `api_key`. See `configuration.sample.lua` for details.
+*   **Ollama** (local) — `openai_ollama`, `model = "your-preferred-model"`, `base_url = "your-ollama-api-endpoint"`, `api_key = "ollama"`
+*   **GigaChat** — OAuth-based: set `auth_url` (OAuth token endpoint) in addition to `base_url`, with `api_key` holding the Basic-auth credential.
 *   **Alibaba Cloud Model Studio (Qwen)** — `openai_modelstudio`, `model = "qwen3.6-flash"`. Supports `enable_thinking = false` to disable reasoning.
-*   **Azure OpenAI** — `openai_azure`, uses `endpoint` + `model` instead of `base_url`. Place `temperature` and `max_tokens` at the top level (not inside `additional_parameters`).
+*   **Azure OpenAI** — `openai_azure`: set `base_url` to your deployment endpoint and `model` to your deployment name, with `temperature` and `max_tokens` inside `additional_parameters`.
 
 #### 3. External Search API Configuration
 
@@ -290,6 +287,7 @@ The `features` table controls various optional functionalities and display prefe
 *   **`default_folder_for_logs = nil`**: Set the default folder for auto-saved logs. `nil` uses the same folder as the book. Examples: `"/mnt/onboard/logs/"` for Kobo, `"/mnt/us/documents/logs/"` for Kindle.
 *   **`max_text_length_for_analysis = 100000`**: Max text length to use on X-Ray/Recap/Book analysis.
 *   **`max_page_size_for_analysis = 250`**: Maximum page size for page-based documents (e.g., PDF) in analysis.
+*   **`max_page_context_chars = 6000`**: Character budget for nearby-page context included in analysis.
 
 ##### AI Recap Configuration (`recap_config`)
 Override the default recap prompt:
@@ -354,6 +352,7 @@ This sub-section within `features` defines custom buttons and their associated A
     *   `{language}`: The response language from plugin settings.
     *   `{user_input}`: User input from the input dialog.
     *   `{progress}`: The reading progress percentage.
+    *   `{chapter}`: The current chapter title.
 
 **Example:**
 ```lua
@@ -399,4 +398,4 @@ Answer in {language}.]],
 
 Place `book_level_prompts` inside the `features` section (below the `prompts` section).
 
-Available placeholders for `user_prompt`: `{title}`, `{author}`, `{highlight}`, `{language}`, `{user_input}`, `{progress}`.
+Available placeholders for `user_prompt`: `{title}`, `{author}`, `{language}`, `{user_input}`, `{progress}`.
