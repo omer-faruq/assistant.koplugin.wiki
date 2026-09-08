@@ -74,7 +74,7 @@ openai = {
 ```
 
 ##### OpenAI Responses API (Newer `/v1/responses` endpoint)
-The `responses` handler uses OpenAI's newer Responses API with built-in tools. Built-in `web_search`: set `use_websearch = "builtin"` in plugin settings (no external search API key needed — the API handles search directly).
+The `responses` handler uses OpenAI's newer Responses API with built-in tools. Built-in `web_search`: select **Model Built-In** as the web search engine in Settings (no external search API key needed — the API handles search directly).
 
 Supported `additional_parameters`: `temperature`, `top_p`, `max_output_tokens`, `max_tokens`, `reasoning`, `reasoning_effort`, `store`.
 
@@ -221,6 +221,26 @@ openai_deepseek = {
 }
 ```
 
+##### DeepSeek (Responses API)
+DeepSeek also speaks the Responses API (`POST /responses`, stateless — send full history each turn). See the [DeepSeek docs](https://api-docs.deepseek.com/api/create-response/).
+
+```lua
+responses_deepseek = {
+    display_name = "DeepSeek Responses",
+    visible = false,
+    model = "deepseek-v4-flash",
+    base_url = "https://api.deepseek.com/v1",
+    api_key = "your-deepseek-api-key",
+    additional_parameters = {
+        -- temperature = 0.7,  -- has no effect in thinking mode
+        -- max_output_tokens = 4096,  -- use max_output_tokens instead of max_tokens
+        -- reasoning = { effort = "none" },  -- none/minimal/low/medium/high/xhigh/max
+    }
+}
+```
+
+DeepSeek offers server-side web search via its built-in `web_search` tool — select **Model Built-In** in Settings to use it.
+
 ##### Other OpenAI-Compatible Providers
 
 The plugin also supports these providers out of the box. All follow the same pattern — configure `model`, `base_url`, `api_key`, and `additional_parameters` as needed.
@@ -272,7 +292,7 @@ exaapi = {
 }
 ```
 
-> **Note:** When using the OpenAI Responses API (`responses` handler), built-in web search is handled directly by the API (set `use_websearch = "builtin"` in plugin settings). No external search API configuration is required in that case.
+> **Note:** When using the OpenAI Responses API (`responses` handler), built-in web search is handled directly by the API (select **Model Built-In** in Settings). No external search API configuration is required in that case.
 
 #### 4. `features` Section (Optional Features)
 
