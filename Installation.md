@@ -26,9 +26,28 @@ Extract the downloaded ZIP file. You will find a folder named `assistant.koplugi
 
 After placing the folder, the full plugin path should look like: `<koreader-data>/plugins/assistant.koplugin/`
 
-### 3. Create the Configuration File
+### 3. Configure the Plugin
 
-The plugin requires a `configuration.lua` file with your API keys.
+All setup can be done directly from the KOReader UI — no configuration file needed.
+
+**Providers:**
+
+1. Go to `⚙ → AI Assistant → Settings → Provider API` and choose a preset (e.g. OpenAI, Gemini, Anthropic, DeepSeek, OpenRouter). For any other OpenAI-compatible endpoint, start from the `OpenAI` preset and update the URL.
+2. Fill in the dialog:
+   - **Provider Name** — the label shown in menus
+   - **Base URL** — pre-filled by the preset, editable
+   - **API Key** — your provider key
+   - **Model** — type it manually, or tap **Browse Models** to fetch the list online and pick one
+3. Tap **Test** to check the connection, then **OK** to save. The new provider becomes active right away.
+4. To switch providers later, go to `⚙ → AI Assistant → Settings → Providers and Models` and select one. Only providers added from the UI can be edited or deleted.
+
+**Web search keys (SerpAPI / Tavily / Exa / SearXNG):** available both via UI configuration (`Settings → WebSearch API`) and via the configuration file. In the Ask dialog, use the `🌐 Web Search` checkbox to enable it per question.
+
+> **Tip — entering keys on e-ink:** save the key in a `.txt` file, send it to your reader, open it as a book, copy the key, then long-press the API Key field and paste. For very long URLs, save the provider with a short placeholder URL first, then reopen it with **Edit** and replace it with the full URL.
+
+#### Optional (Advanced): Use `configuration.lua`
+
+If you prefer to configure providers in a file, or need options not exposed in the UI (e.g. `additional_parameters`):
 
 1. Inside the `assistant.koplugin` folder, you will find `configuration.sample.lua`. **Copy it to `configuration.lua`** in the same folder. Do not edit the sample file directly — it will be overwritten on updates.
 
@@ -36,13 +55,12 @@ The plugin requires a `configuration.lua` file with your API keys.
 
 ```lua
 local CONFIGURATION = {
-    provider = "gemini",
-
     provider_settings = {
-        gemini = {
-            model = "gemini-flash-latest",
-            base_url = "https://generativelanguage.googleapis.com/v1beta/models/",
-            api_key = "your-gemini-api-key",
+        openai = {
+            default = true,
+            model = "gpt-5.4-mini",
+            base_url = "https://api.openai.com/v1",
+            api_key = "your-openai-api-key",
         },
     },
 }
@@ -50,13 +68,13 @@ local CONFIGURATION = {
 return CONFIGURATION
 ```
 
-> **Naming pattern**: Configuration keys follow the format `{handler}_{description}`. The part before the first underscore selects the API handler. For example, `openai_perplexity` uses the `openai` handler for the Perplexity API. This allows multiple profiles for the same handler.
+> **Naming pattern**: Configuration keys follow the format `{handler}_{description}`. The part before the first underscore selects the API handler. For example, `openai_perplexity` uses the `openai` handler for the Perplexity API. This allows multiple profiles for the same handler. Only four handlers accept new configurations: `openai`, `anthropic`, `gemini`, `responses` — any OpenAI-compatible endpoint (DeepSeek, OpenRouter, Ollama, Mistral, ...) uses the `openai` handler with its own `base_url`.
 
 For a complete list of supported providers and all available options, see the [Configuration Reference](https://github.com/omer-faruq/assistant.koplugin/wiki/configuration).
 
 ### 4. Restart KOReader
 
-After placing the plugin and configuration file, restart KOReader. The "AI Assistant" menu item should appear in the top menu or the Tools menu.
+After placing the plugin, restart KOReader. The "AI Assistant" menu item appears under `Tools → AI Assistant`.
 
 ### Keeping the Plugin Updated
 
@@ -66,6 +84,6 @@ If you prefer to update manually, repeat steps 1–2 above — overwrite the `as
 
 ### Troubleshooting
 
-- **"Configuration not found" error**: Make sure `configuration.lua` exists in the `assistant.koplugin` folder and contains valid Lua syntax.
-- **"No valid model provider found"**: Check that at least one provider is defined in `provider_settings` and the `provider` key matches one of them.
-- **API errors**: Verify your `api_key` and `base_url` are correct. Some providers require the URL to end with `/v1`.
+- **"No provider set up yet"**: no provider is configured. Add one from `⚙ → AI Assistant → Settings → Provider API` (see step 3 above), or define one in `configuration.lua`.
+- **Connection test fails or API errors**: verify your `api_key` and `base_url`. Some providers require the URL to end with `/v1`; the **Test** button in the provider dialog shows the exact request and response to help diagnose.
+- **"Configuration not found"**: only appears when using the Translate-gesture override before any setup. Add a provider first (see step 3 above).
